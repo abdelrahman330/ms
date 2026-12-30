@@ -281,3 +281,54 @@ body:not(.ready) #cols ul{height:52px;margin:10px 14px 0;border-radius:14px;back
   .row>span:first-child{grid-column:1/-1;white-space:normal}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== لمسات الشكل والحركة ===== */
+@property --s1{syntax:'<color>';inherits:true;initial-value:#14529c}
+@property --s2{syntax:'<color>';inherits:true;initial-value:#2f7dbf}
+@property --hill{syntax:'<color>';inherits:true;initial-value:#0e416f}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(40% 35% at 18% 22%,color-mix(in srgb,var(--brand) 16%,transparent),transparent),radial-gradient(35% 30% at 82% 78%,color-mix(in srgb,var(--faith) 13%,transparent),transparent),radial-gradient(30% 30% at 72% 14%,color-mix(in srgb,var(--daily) 12%,transparent),transparent);animation:aurora 22s ease-in-out infinite alternate}
+.sky{transition:--s1 .9s,--s2 .9s,--hill .9s}
+.sky::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(55% 55% at 50% 100%,#ffd27a38,transparent)}
+.orb{animation:float 4s ease-in-out infinite}
+.shoot{position:absolute;z-index:-1;top:20px;right:8%;width:70px;height:2px;border-radius:2px;background:linear-gradient(90deg,#fff,#fff0);rotate:-28deg;opacity:0}
+.sky[data-phase=night] .shoot,.sky[data-phase=dawn] .shoot{animation:shoot 7s 1.5s linear infinite}
+.birds{position:absolute;z-index:-1;top:52px;left:-60px;width:48px;opacity:0;stroke-width:1.6}
+.sky[data-phase=morning] .birds,.sky[data-phase=noon] .birds,.sky[data-phase=asr] .birds{animation:fly 19s linear infinite}
+
+#daybar{display:flex;align-items:center;gap:8px;margin-top:14px;padding:6px;border-radius:22px;background:var(--card);box-shadow:var(--shadow)}
+#daybar>div{flex:1;min-width:0;text-align:center;line-height:1.5}
+#daybar b{display:block;font:700 1rem var(--display)}
+#daybar small{font-size:.74rem;color:var(--soft)}
+#daybar button{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--bg);transition:.2s}
+#daybar button:hover{background:var(--brand);color:var(--on)}
+#daybar button:active{scale:.85}
+#daybar svg{width:20px}
+#daybar #dtoday{width:auto;padding:0 14px;border-radius:30px;font-size:.76rem;font-weight:700}
+#week .future:not([aria-pressed=true]) .dial circle:first-child{stroke-dasharray:3 4}
+.arrows button{direction:ltr} /* علشان السهم ما يتعكسش في العربي */
+
+.ico{transition:rotate .35s,scale .35s}
+.col,.panel,#glist li{transition:translate .3s,box-shadow .3s}
+body.ready .col{animation:rise .55s backwards}
+body.ready .col:nth-child(2){animation-delay:.09s}
+body.ready .col:nth-child(3){animation-delay:.18s}
+#cols li{padding-inline:8px;border-radius:12px;transition:background .2s}
+@media(hover:hover){
+  .col:hover,.panel:hover,#glist li:hover{translate:0 -4px;box-shadow:0 24px 44px -26px #18213b80}
+  .col:hover .ico{rotate:-10deg;scale:1.1}
+  #cols li:hover{background:color-mix(in srgb,var(--c) 8%,transparent)}
+}
+.col.full{box-shadow:0 0 0 2px var(--c),0 18px 40px -20px var(--c)}
+.col.full .ico{animation:pop .6s}
+.meter i{background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 50%,#fff),var(--c)) 0/200% 100%;animation:shim 2.4s linear infinite}
+.add:hover{rotate:90deg}
+.add{transition:scale .2s,filter .2s,rotate .35s}
+.stat{border-top:3px solid var(--brand)}
+.stat:nth-child(1){border-color:var(--daily)}
+.stat:nth-child(3){border-color:var(--sport)}
+.stat:nth-child(4){border-color:var(--faith)}
+
+@keyframes aurora{to{transform:translate(5%,-4%) scale(1.12)}}
+@keyframes float{50%{translate:0 -4px}}
+@keyframes shoot{0%{opacity:0;translate:0 0}2%{opacity:1}11%,100%{opacity:0;translate:-170px 90px}}
+@keyframes fly{0%{opacity:.7;translate:0 0}50%{translate:45vw -18px}100%{opacity:.7;translate:100vw 6px}}
