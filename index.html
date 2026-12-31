@@ -7,8 +7,37 @@
 <meta name="claude:search" content="متتبع يومي للمهام والعادات اليومية والدينية والرياضية. تضيف المهام وتعلّم على المنجز فتتحرك الشمس في سما بتتغير مع وقت اليوم، وتتابع تقدمك الأسبوعي وأهداف السنة. Arabic daily habit tracker and to-do app.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="welcome.css">
 </head>
 <body data-p="tasks">
+<div id="welcome" role="dialog" aria-modal="true" aria-labelledby="wtitle" hidden>
+  <div class="w-scene" aria-hidden="true">
+    <i class="w-dawn"></i>
+    <div class="w-stars"></div>
+    <i class="w-shoot"></i><i class="w-shoot"></i><i class="w-shoot"></i>
+    <i class="w-cloud a"></i><i class="w-cloud b"></i>
+    <svg class="w-birds" viewBox="0 0 90 36"><path d="M2 14q7-8 13 0q6-8 13 0M38 28q5-6 10 0q5-6 10 0M62 8q4-5 8 0q4-5 8 0"/></svg>
+    <i class="w-glow"></i>
+    <i class="w-sun"></i>
+    <div class="w-hills">
+      <svg class="w-dune" viewBox="0 0 600 120" preserveAspectRatio="none"><path d="M0 48C80 12 170 22 260 52S450 78 600 22V120H0Z"/><path d="M0 78C110 46 210 50 330 78S500 52 600 62V120H0Z"/><path d="M0 98C130 112 230 74 360 92S520 112 600 88V120H0Z"/></svg>
+      <svg class="w-palm" viewBox="0 0 64 84"><path d="M34 84C31 62 30 44 35 29M35 29C27 18 14 19 6 30M35 29C29 12 17 8 7 11M35 29C36 13 46 6 58 9M35 29C46 20 56 24 60 36M35 29C35 17 31 9 25 4"/></svg>
+      <svg class="w-palm two" viewBox="0 0 64 84"><path d="M34 84C31 62 30 44 35 29M35 29C27 18 14 19 6 30M35 29C29 12 17 8 7 11M35 29C36 13 46 6 58 9M35 29C46 20 56 24 60 36M35 29C35 17 31 9 25 4"/></svg>
+    </div>
+  </div>
+  <div class="w-main">
+    <div class="w-sign" aria-hidden="true">
+      <svg viewBox="0 0 200 200"><path class="w-ring" pathLength="1" d="M100.0 18.0L141.0 29.0L171.0 59.0L182.0 100.0L171.0 141.0L141.0 171.0L100.0 182.0L59.0 171.0L29.0 141.0L18.0 100.0L29.0 59.0L59.0 29.0Z"/><path class="w-tick" pathLength="1" d="M60 103L88 130L143 73"/><circle class="w-pt" cx="100.0" cy="18.0" r="3" style="--d:0.70s"/><circle class="w-pt" cx="141.0" cy="29.0" r="2" style="--d:0.86s"/><circle class="w-pt" cx="171.0" cy="59.0" r="2" style="--d:1.02s"/><circle class="w-pt" cx="182.0" cy="100.0" r="3" style="--d:1.18s"/><circle class="w-pt" cx="171.0" cy="141.0" r="2" style="--d:1.34s"/><circle class="w-pt" cx="141.0" cy="171.0" r="2" style="--d:1.50s"/><circle class="w-pt" cx="100.0" cy="182.0" r="3" style="--d:1.66s"/><circle class="w-pt" cx="59.0" cy="171.0" r="2" style="--d:1.82s"/><circle class="w-pt" cx="29.0" cy="141.0" r="2" style="--d:1.98s"/><circle class="w-pt" cx="18.0" cy="100.0" r="3" style="--d:2.14s"/><circle class="w-pt" cx="29.0" cy="59.0" r="2" style="--d:2.30s"/><circle class="w-pt" cx="59.0" cy="29.0" r="2" style="--d:2.46s"/><circle class="w-pt gold" cx="60" cy="103" r="4.5" style="--d:2.50s"/><circle class="w-pt gold" cx="88" cy="130" r="4.5" style="--d:2.95s"/><circle class="w-pt gold" cx="143" cy="73" r="4.5" style="--d:3.40s"/></svg>
+      <div class="w-orbit"><i style="--c:#f0b04a"></i><i style="--c:#4cc7a8"></i><i style="--c:#ff8a70"></i></div>
+      <svg class="w-moon" viewBox="0 0 32 32"><path d="M19 4C10 5 5 12 6 19s10 12 19 7c-8 0-13-5-13-11S14 7 19 4Z"/></svg>
+    </div>
+    <h2 class="w-title" id="wtitle"><span>دفتر</span><span>يومي</span></h2>
+    <p class="w-lines"><span style="--i:0">كل يوم صفحة جديدة</span><span style="--i:1">رتّب مهامك على مهلك</span><span style="--i:2">حافظ على وردك</span><span style="--i:3">حرّك جسمك ولو شوية</span></p>
+    <ul class="w-chips"><li style="--i:0;--c:#f0b04a"><span>يومية</span></li><li style="--i:1;--c:#4cc7a8"><span>دينية</span></li><li style="--i:2;--c:#ff8a70"><span>رياضية</span></li></ul>
+    <div class="w-go"><button type="button" class="w-start">ابدأ<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div>
+  </div>
+</div>
+<script src="welcome.js"></script>
 <div class="app">
   <aside>
     <div class="brand">
